@@ -48,7 +48,7 @@ export default function EmployeeHome() {
 
   const [commDate, setCommDate] = useState(formatDateStr())
   const [commRevenueInput, setCommRevenueInput] = useState('')
-  const [commRate, setCommRate] = useState('10')
+  const [commRate, setCommRate] = useState('15')
   const [commNote, setCommNote] = useState('')
   const [commIsPenalty, setCommIsPenalty] = useState(false)
   const [savingComm, setSavingComm] = useState(false)
@@ -281,7 +281,7 @@ export default function EmployeeHome() {
   }, [commRevenueInput])
 
   const commPenalty = 0
-  const calculatedCommission = (commRevenue * ((parseFloat(isDucTrong ? 15 : commRate) || 10) / 100)) - commPenalty
+  const calculatedCommission = (commRevenue * ((parseFloat(isDucTrong ? 15 : commRate) || 15) / 100)) - commPenalty
 
   const filteredCommHistory = useMemo(() => {
     if (!commSelectedWeek) return commHistory
@@ -490,7 +490,7 @@ export default function EmployeeHome() {
         day: Number(commDate.split('-')[2]),
         yearMonth: commDate.slice(0, 7),
         revenue: commIsPenalty ? 0 : commRevenue,
-        rate: isDucTrong ? 15 : (parseFloat(commRate) || 10),
+        rate: isDucTrong ? 15 : (parseFloat(commRate) || 15),
         commission: commIsPenalty ? 0 : calculatedCommission,
         isPenalty: commIsPenalty,
         note: commNote.trim(),
@@ -519,35 +519,41 @@ export default function EmployeeHome() {
 
 
   return (
-    <div className="page">
+    <div className="page" style={{ paddingBottom: '72px' }}>
 
-      {/* Floating Action Buttons */}
+      {/* Floating Glass Action Dock */}
       <div style={{
-        position: 'fixed', bottom: '20px', right: '20px',
+        position: 'fixed', bottom: '18px', right: '18px',
         display: 'flex', gap: '8px', zIndex: 50,
+        padding: '6px',
+        background: 'rgba(15, 23, 42, 0.78)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
+        borderRadius: '999px',
+        border: '1px solid rgba(148, 163, 184, 0.25)',
+        boxShadow: '0 14px 36px -6px rgba(2, 6, 23, 0.48)',
       }}>
         <button
           onClick={() => setShowRules(true)}
           style={{
-            background: '#fff', color: 'var(--navy)',
-            border: '2px solid var(--navy)', borderRadius: '50px',
-            padding: '10px 16px', fontSize: '13px', fontWeight: '800',
+            background: 'rgba(255, 255, 255, 0.1)', color: '#f8fafc',
+            border: '1px solid rgba(255, 255, 255, 0.16)', borderRadius: '999px',
+            padding: '9px 15px', fontSize: '13px', fontWeight: '700',
             cursor: 'pointer',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.2)',
             display: 'flex', alignItems: 'center', gap: '6px',
           }}
         >
-          📜 Bảng nội quy
+          📜 Nội quy
         </button>
 
         <button
           onClick={() => setShowQR(true)}
           style={{
-            background: 'var(--navy)', color: '#fff',
-            border: 'none', borderRadius: '50px',
-            padding: '10px 16px', fontSize: '13px', fontWeight: '700',
+            background: 'linear-gradient(135deg, #38bdf8, #2563eb)', color: '#fff',
+            border: 'none', borderRadius: '999px',
+            padding: '9px 16px', fontSize: '13px', fontWeight: '800',
             cursor: 'pointer',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.25)',
+            boxShadow: '0 6px 16px -3px rgba(56, 189, 248, 0.5)',
             display: 'flex', alignItems: 'center', gap: '6px',
           }}
         >
@@ -1400,7 +1406,7 @@ export default function EmployeeHome() {
               </label>
 
               <label className="field">
-                <span>% Hoa hồng <span className="muted">(mặc định 10%)</span></span>
+                <span>% Hoa hồng <span className="muted">(mặc định 15%)</span></span>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                   <input
                     type="number"
@@ -1415,7 +1421,7 @@ export default function EmployeeHome() {
                       Boi hàn quốc cố định 15%
                     </span>
                   ) : (
-                    [10, 20].map((r) => (
+                    [15, 20].map((r) => (
                       <button
                         key={r} type="button"
                         onClick={() => setCommRate(String(r))}

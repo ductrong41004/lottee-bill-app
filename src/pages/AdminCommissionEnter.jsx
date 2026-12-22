@@ -18,7 +18,7 @@ export default function AdminCommissionEnter() {
   const [selectedUid, setSelectedUid] = useState('')
   const [commDate, setCommDate] = useState(todayStr())
   const [revenueInput, setRevenueInput] = useState('')
-  const [rate, setRate] = useState('10')
+  const [rate, setRate] = useState('15')
   const [note, setNote] = useState('')
   const [isPenalty, setIsPenalty] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -76,7 +76,7 @@ export default function AdminCommissionEnter() {
   }, [revenueInput])
 
   const penalty = 0
-  const effectiveRate = isDucTrong ? 15 : (parseFloat(rate) || 10)
+  const effectiveRate = isDucTrong ? 15 : (parseFloat(rate) || 15)
   const calculatedCommission = (revenue * (effectiveRate / 100)) - penalty
 
   // Check if selected employee already has entry for this date
@@ -116,7 +116,7 @@ export default function AdminCommissionEnter() {
       setRevenueInput('')
       setNote('')
       setIsPenalty(false)
-      setRate('10')
+      setRate('15')
     } catch (err) {
       console.error(err)
       setStatus({ type: 'error', text: 'Lưu thất bại. Vui lòng thử lại.' })
@@ -288,7 +288,7 @@ export default function AdminCommissionEnter() {
 
           {/* Rate */}
           <label className="field">
-            <span>% Hoa hồng <span className="muted">(mặc định 10%)</span></span>
+            <span>% Hoa hồng <span className="muted">(mặc định 15%)</span></span>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
               <input
                 type="number"
@@ -303,7 +303,7 @@ export default function AdminCommissionEnter() {
                   Boi hàn quốc cố định 15%
                 </span>
               ) : (
-                [10, 20].map((r) => (
+                [15, 20].map((r) => (
                   <button
                     key={r} type="button"
                     onClick={() => setRate(String(r))}

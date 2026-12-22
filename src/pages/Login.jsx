@@ -51,15 +51,22 @@ export default function Login() {
   return (
     <div className="auth-screen">
       <div className="auth-card">
+        <div className="auth-vip-pill">
+          <span className="auth-vip-dot" />
+          GO SHIP · SMART PORTAL
+        </div>
         <div className="brand">
-          <img 
-            src={`${import.meta.env.BASE_URL}icons/apple-touch-icon.png`} 
-            alt="Go Ship" 
-            style={{ width: '48px', height: '48px', borderRadius: '12px', objectFit: 'cover' }} 
-          />
+          <div className="brand-logo-wrap">
+            <img
+              src={`${import.meta.env.BASE_URL}icons/apple-touch-icon.png`}
+              alt="Go Ship"
+            />
+          </div>
           <div>
             <h1>{BRANCH_NAME ? `GO SHIP - ${BRANCH_NAME}` : 'GO SHIP'}</h1>
-            <p className="muted">Đăng nhập để bắt đầu nhập bill</p>
+            <p className="muted" style={{ margin: '4px 0 0', fontSize: '13.5px' }}>
+              Đăng nhập hệ thống quản lý thông minh
+            </p>
           </div>
         </div>
         <form onSubmit={handleSubmit} className="stack">
@@ -69,17 +76,18 @@ export default function Login() {
               type="text"
               value={loginInput}
               onChange={(e) => setLoginInput(e.target.value)}
-              placeholder=""
+              placeholder="Nhập tên đăng nhập của bạn..."
+              autoFocus
               required
             />
           </label>
           {error && <div className="error-text">{error}</div>}
-          <button className="btn-primary" type="submit" disabled={busy}>
-            {busy ? 'Đang đăng nhập…' : 'Đăng nhập'}
+          <button className="btn-primary" type="submit" disabled={busy} style={{ marginTop: '4px' }}>
+            {busy ? 'Đang kết nối…' : 'Truy cập hệ thống →'}
           </button>
         </form>
-        <p className="muted small" style={{ textAlign: 'center', marginTop: '12px' }}>
-          Nhắn anh Hào hoặc anh Linh cấp tài khoản
+        <p className="muted small" style={{ textAlign: 'center', marginTop: '18px', marginBottom: 0 }}>
+          Nhắn anh Hào hoặc anh Linh để được cấp tài khoản
         </p>
       </div>
     </div>
